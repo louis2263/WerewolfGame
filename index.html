@@ -28,7 +28,7 @@ button{font-family:inherit;cursor:pointer}
 #cover .enter{position:absolute;left:50%;transform:translateX(-50%);bottom:16.5%;width:min(72%,320px);min-height:58px;font-size:21px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.65),0 0 0 1px rgba(232,196,118,.35)}
 #cover .enter:active{transform:translateX(-50%) scale(.98)}
 /* generic screens */
-.screen{padding:22px 18px 150px}
+.screen{padding:22px 18px 96px}
 h1.title{font-size:30px;margin:6px 0 4px;color:var(--gold);letter-spacing:.12em;text-align:center}
 .sub{text-align:center;color:var(--mut);margin:0 0 18px;font-size:14px}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
@@ -74,8 +74,8 @@ details.rules summary{color:var(--gold);font-size:15px;min-height:36px;display:f
 .topbar .sp{flex:1}
 .chip{min-height:40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);padding:6px 14px;font-size:14px}
 .chip.danger{color:#ffb9bc;border-color:#7c2a30}
-#ver{position:fixed;right:10px;bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:11px;color:rgba(230,220,190,.55);z-index:50;pointer-events:none}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#1d1430;border:1px solid var(--gold2);color:#ffe9b8;border-radius:12px;padding:12px 18px;font-size:15px;z-index:60;display:none;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#ver{position:fixed;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:11px;color:rgba(230,220,190,.55);z-index:50;pointer-events:none}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#1d1430;border:1px solid var(--gold2);color:#ffe9b8;border-radius:12px;padding:12px 18px;font-size:15px;z-index:60;display:none;max-width:88vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .bigmsg{font-size:22px;line-height:1.65;text-align:center;margin:10px 0}
 .voteinfo{color:var(--mut);text-align:center;font-size:14px;margin-top:10px;line-height:1.6}
 .kv{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:16px}
@@ -84,12 +84,6 @@ details.rules summary{color:var(--gold);font-size:15px;min-height:36px;display:f
 .modal{position:fixed;inset:0;background:rgba(2,3,10,.82);z-index:70;display:flex;align-items:flex-end;justify-content:center}
 .modal .sheet{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:540px;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:86dvh;overflow:auto}
 .modal h3{margin:0 0 12px;color:var(--gold);font-size:20px}
-#debug{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(5,8,20,.95);border-top:1px solid var(--line);font-size:11px;color:#9fb4d8;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-#debugHead{display:flex;align-items:center;gap:8px;width:100%;height:34px;background:transparent;border:0;color:#cfe0ff;text-align:left;padding:0 10px;font-size:11px}
-#debugHead .dlab{color:var(--gold);font-weight:700;flex:none}
-#debugLast{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,monospace}
-#debugBody{display:none;max-height:26dvh;overflow:auto;padding:6px 10px 8px;font-family:ui-monospace,Menlo,monospace;line-height:1.55;white-space:pre-wrap;word-break:break-all;border-top:1px solid rgba(255,255,255,.08)}
-#debug.open #debugBody{display:block}
 /* witch two zones */
 .zone{border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
 .zone.save{border-color:#8a6d2f;background:linear-gradient(180deg,rgba(232,196,118,.13),rgba(232,196,118,.04))}
@@ -111,17 +105,16 @@ details.rules summary{color:var(--gold);font-size:15px;min-height:36px;display:f
 .vhRow.dim{color:var(--mut)}
 /* full black screen at night: voice first, screen after */
 #blackout{position:fixed;inset:0;background:#000;z-index:90}
-body.black #debug,body.black #ver,body.black #toast{display:none!important}
+body.black #ver,body.black #toast{display:none!important}
 </style>
 </head>
 <body>
 <div id="wrap"><div id="app"></div></div>
 <div id="ver"></div>
 <div id="toast"></div>
-<div id="debug"><button id="debugHead" type="button"><span class="dlab">DEBUG</span><span id="debugLast">載入中…</span><span id="debugToggle">展開 ▴</span></button><div id="debugBody"></div></div>
 <script>
 "use strict";
-var VERSION="v2026.12.20.6";
+var VERSION="v2026.12.20.7";
 document.getElementById("ver").textContent=VERSION;
 var firebaseConfig = {
   apiKey: "AIzaSyBUI5N2IZO_2erP6nNHuWB-Q6T7Mrjl_m0",
@@ -162,19 +155,6 @@ function roleSet(n){
  11:["wolfking","wolf","wolf","seer","witch","hunter","knight","villager","villager","villager","villager"],
  12:["wolfking","wolf","wolf","wolf","seer","witch","hunter","knight","villager","villager","villager","villager"]};
  return t[n]?t[n].slice():null;
-}
-/* Lobby test toggles: force wolfking / knight into small games.
-   Wolfking replaces one plain wolf, knight replaces one villager;
-   player count unchanged. Already present -> no change. */
-function applyTestRoles(roles,testWolfking,testKnight){
- var r=(roles||[]).slice();
- if(testWolfking&&r.indexOf("wolfking")<0){
-   var i=r.indexOf("wolf");if(i>=0)r[i]="wolfking";
- }
- if(testKnight&&r.indexOf("knight")<0){
-   var j=r.indexOf("villager");if(j>=0)r[j]="knight";
- }
- return r;
 }
 function isWolf(r){return r==="wolf"||r==="wolfking";}
 function isGod(r){return r==="seer"||r==="witch"||r==="hunter"||r==="knight";}
@@ -275,22 +255,17 @@ var knightPicking=false, confirmBox=null, holdShow=false, witchLocal={save:null,
 var lastBlack=false,lastBgmPair="";
 var voiceState="", settlingVote=false, voteCompleteSince=0, lastSettleTry=0, lastVoteSig="", lastPlayerCount=-1, connWatched=false;
 var app=document.getElementById("app");
-/* ---------- debug window (local only; never logs roles or night targets) ---------- */
-var dbgLines=[];
+/* ---------- logging: console only (never logs roles or night targets) ---------- */
 function dbg(msg){
- var d=new Date();
- var ts=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2);
- var line=ts+" "+msg;
- dbgLines.push(line);if(dbgLines.length>100)dbgLines.shift();
- var last=document.getElementById("debugLast"),body=document.getElementById("debugBody");
- if(last)last.textContent=line;
- if(body){body.textContent=dbgLines.join("\n");body.scrollTop=body.scrollHeight;}
- if(window.console)console.log("[debug] "+line);
+ if(window.console)console.log("[ww] "+msg);
 }
+var lastErrToast=0;
 function dbgErr(step,e){
  var msg=(e&&e.message)||String(e);
  dbg("錯誤["+step+"]: "+msg);
  if(window.console)console.error("[error:"+step+"]",e);
+ var now=Date.now();
+ if(now-lastErrToast>10000){lastErrToast=now;toast("出咗少少問題，請再撳一次；如果持續出現，影低畫面話俾方包包知。");}
 }
 function guard(step,fn){try{return fn();}catch(e){dbgErr(step,e);}}
 window.addEventListener("error",function(e){
@@ -537,7 +512,7 @@ function createRoom(){
    var v=snap.val();
    if(v&&!isShell(v)){if(attempt<8)tryOnce();else{busy=false;formErr="暫時開唔到房，請再試一次。";render();}return;}
    var id=uid();
-   var room={meta:{hostId:id,theme:"court",phase:"lobby",round:0,testWolfking:false,testKnight:false,createdAt:Date.now(),announce:{seq:0,clips:[]}},
+   var room={meta:{hostId:id,theme:"court",phase:"lobby",round:0,createdAt:Date.now(),announce:{seq:0,clips:[]}},
      players:{},witch:{saveLeft:true,poisonLeft:true},knightUsed:false};
    room.players[id]={name:name,seat:1,joinedAt:Date.now(),alive:true,role:"",connected:true};
    var write=v?r.set(room):r.transaction(function(cur){
@@ -693,9 +668,8 @@ function startGame(){
  var ps=players();
  if(ps.length<6){toast("人數唔夠：最少 6 人先開到局，而家得 "+ps.length+" 人");return;}
  if(ps.length>12){toast("最多 12 人");return;}
- var testWk=!!(R.meta&&R.meta.testWolfking),testKn=!!(R.meta&&R.meta.testKnight);
- var roles=shuffle(applyTestRoles(roleSet(ps.length),testWk,testKn));
- dbg("開局 "+ps.length+"人 測試選項: 加入"+rname("wolfking")+"="+(testWk?"開":"關")+" 加入"+rname("knight")+"="+(testKn?"開":"關"));
+ var roles=shuffle(roleSet(ps.length));
+ dbg("開局 "+ps.length+"人");
  var patch={"meta/phase":"reveal","meta/round":1,"meta/winner":null,"meta/announce":announce(["start"]),
    "meta/bgm":null,"meta/screenOnAt":null,"meta/screenOffAt":null,"meta/phaseEndsAt":null,
    "witch":{saveLeft:true,poisonLeft:true},"knightUsed":false,"night":null,"votes":null,
@@ -1102,11 +1076,9 @@ function renderInner(){
  if(confirmBox)html+=confirmSheet();
  app.innerHTML=html;
 }
-function testToggles(){return {wk:!!(R.meta&&R.meta.testWolfking),kn:!!(R.meta&&R.meta.testKnight)};}
 function compositionText(n){
- var base=roleSet(n);if(!base)return "";
- var t=testToggles();
- var roles=applyTestRoles(base,t.wk,t.kn),counts={};
+ var roles=roleSet(n);if(!roles)return "";
+ var counts={};
  roles.forEach(function(r){counts[r]=(counts[r]||0)+1;});
  return ["wolfking","wolf","seer","witch","hunter","knight","villager"]
    .filter(function(r){return counts[r];})
@@ -1120,17 +1092,10 @@ function viewLobby(){
    h+='<div class="card"><label class="fl">選擇主題（功能同規則一樣，只換名同對白）</label><div class="seg">'+
      '<button data-action="theme" data-id="court" class="'+(R.meta.theme==="court"?"on":"")+'">狼人宮廷版</button>'+
      '<button data-action="theme" data-id="classic" class="'+(R.meta.theme==="classic"?"on":"")+'">原版狼人殺</button></div>'+
-     '<div style="height:14px"></div><label class="fl">角色測試選項（少人局強制加入，開始後鎖定）</label>'+
-     '<div class="btnrow">'+
-     '<button class="btn small '+(testToggles().wk?"gold":"ghost")+'" data-action="test-toggle" data-id="wolfking">'+(testToggles().wk?"✓ ":"")+'加入'+esc(rname("wolfking"))+'</button>'+
-     '<button class="btn small '+(testToggles().kn?"gold":"ghost")+'" data-action="test-toggle" data-id="knight">'+(testToggles().kn?"✓ ":"")+'加入'+esc(rname("knight"))+'</button></div>'+
-     '<p class="voteinfo" style="text-align:left">'+esc(rname("wolfking"))+'替一個普通'+esc(rname("wolf"))+'、'+esc(rname("knight"))+'替一個'+esc(rname("villager"))+'，人數不變；原分配已有就唔變。唔開跟原分配（'+esc(rname("wolfking"))+' 9/11/12 人、'+esc(rname("knight"))+' 11/12 人）。</p>'+
      '<div style="height:12px"></div><button class="btn ghost small" data-action="unlock-audio">'+(voiceState==="playing"?"🔊 試聲播放緊…":voiceState==="fail"?"⚠ 法官聲播放失敗，撳再試（檢查音量/靜音）":audioUnlocked?"🔊 法官聲已開啟（撳多次試聲）":"🔊 開啟法官聲（房主部機出聲）")+'</button>'+
      '<div style="height:10px"></div>'+bgmButton()+'</div>';
  }else{
-   var tt=testToggles();
-   var testTxt=(tt.wk||tt.kn)?'<br><span style="color:var(--gold);font-size:14px">測試選項：'+[tt.wk?("加入"+esc(rname("wolfking"))):"",tt.kn?("加入"+esc(rname("knight"))):""].filter(Boolean).join("、")+'</span>':"";
-   h+='<div class="card"><p class="bigmsg" style="font-size:17px">主題：<b style="color:var(--gold)">'+esc(theme().title)+'</b>'+testTxt+'<br><span style="color:var(--mut);font-size:14px">等房主開始遊戲，法官聲由房主部機播。</span></p>'+bgmButton()+'</div>';
+   h+='<div class="card"><p class="bigmsg" style="font-size:17px">主題：<b style="color:var(--gold)">'+esc(theme().title)+'</b><br><span style="color:var(--mut);font-size:14px">等房主開始遊戲，法官聲由房主部機播。</span></p>'+bgmButton()+'</div>';
  }
  h+='<div class="card">'+playerRows()+'</div>';
  if(ps.length>=6&&ps.length<=12)h+='<p class="voteinfo">今局陣容（'+ps.length+' 人）：'+esc(compositionText(ps.length))+'</p>';
@@ -1381,12 +1346,6 @@ function writeChoice(path,val){
 }
 document.addEventListener("click",function(ev){guard("click",function(){onClick(ev);});});
 function onClick(ev){
- if(ev.target.closest("#debugHead")){
-   var d=document.getElementById("debug");d.classList.toggle("open");
-   document.getElementById("debugToggle").textContent=d.classList.contains("open")?"收起 ▾":"展開 ▴";
-   var body=document.getElementById("debugBody");body.scrollTop=body.scrollHeight;
-   return;
- }
  var el=ev.target.closest("[data-action]");
  if(!el)return;
  var a=el.getAttribute("data-action"),id=el.getAttribute("data-id");
@@ -1394,13 +1353,6 @@ function onClick(ev){
  else if(a==="create")createRoom();
  else if(a==="join")joinRoom();
  else if(a==="theme"&&isHost())hostUpdate({"meta/theme":id});
- else if(a==="test-toggle"&&isHost()&&phase()==="lobby"){
-   var key=id==="wolfking"?"meta/testWolfking":"meta/testKnight";
-   var cur=id==="wolfking"?!!R.meta.testWolfking:!!R.meta.testKnight;
-   var patchT={};patchT[key]=!cur;
-   dbg("測試選項: 加入"+rname(id)+" "+(!cur?"開":"關"));
-   hostUpdate(patchT);
- }
  else if(a==="unlock-audio")unlockAudio();
  else if(a==="unlock-bgm")testBgm();
  else if(a==="start")startGame();
